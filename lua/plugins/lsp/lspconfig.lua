@@ -29,6 +29,7 @@ return {
           "--suggest-missing-includes",
           "--clang-tidy",
         },
+        -- mason = false, -- disable mason for clangd if you want to use system clangd
       },
       -- =======================================================================
       -- Python Configuration
@@ -57,6 +58,10 @@ return {
           },
         },
       },
+      -- =======================================================================
+      -- Protobuf Configuration
+      -- =======================================================================
+      buf_ls = {},
     },
   },
 }
