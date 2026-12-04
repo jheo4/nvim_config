@@ -1,5 +1,5 @@
 # SAW Project Profile
-status: not configured
+status: configured
 
 ## Settings
 default-pack: general
@@ -7,11 +7,11 @@ base-branch: main
 doc-path: docs/
 
 ## Project summary
-- Purpose: <1-2 lines once configured>
-- Stack: <languages / frameworks / tools>
+- Purpose: Personal Neovim configuration using LazyVim/lazy.nvim, with Lua-managed options, keymaps, autocmds, and plugin settings.
+- Stack: Neovim, Lua, LazyVim, lazy.nvim; Stylua configuration
 
 ## Project docs
-- <path>: <what it covers> — read when: <task type / dirs>
+- README.md: Installation, directory structure, and language-specific LSP setup — read when: repository orientation, installation, or plugin/language configuration
 
 ## Verification commands
 lint: not configured
@@ -21,4 +21,4 @@ build: not configured
 runtime: not configured
 
 ## Notes & Constraints
-- <key repo-specific rules, e.g. formatting, generated files, directories not to touch>
+- none found
