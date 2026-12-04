@@ -1,7 +1,7 @@
 return {
   {
     "nvim-mini/mini.surround",
-    config = {
+    opts = {
       mappings = {
         add = "sa", -- Add surrounding in Normal and Visual modes
         delete = "sd", -- Delete surrounding

@@ -4,9 +4,6 @@
 -- Default options that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/options.lua
 -- Add any additional options here
 
--- Colorscheme
-vim.cmd("colorscheme evening")
-
 -- General settings
 local set = vim.opt
 set.modeline = true -- enable modeline for each file type
@@ -37,19 +34,55 @@ set.softtabstop = 2 -- set softtabstop to 2 spaces
 -- set separate indent for each file type
 vim.g.python_recommended_style = 1
 
+vim.api.nvim_create_autocmd("FileType", {
+  group = vim.api.nvim_create_augroup("PythonAutoformat", { clear = true }),
+  pattern = "python",
+  callback = function(ev)
+    vim.b[ev.buf].autoformat = false
+  end,
+})
+
 set.cursorline = true -- highlight current line
 -- set.colorcolumn = "120" -- set color column to 120
 -- vim.opt.textwidth = 120
-vim.cmd("highlight ColorColumn ctermbg=0 guibg=grey")
 
 -- vim.cmd("autocmd BufWinEnter * match Error /\\s\\+$\\|^\\s*\\n\\+\\%$/") -- highlight trailing whitespace
 
 -- Custom command
+local function clear_trailing_whitespace()
+  local view = vim.fn.winsaveview()
+  vim.cmd([[silent keepjumps keeppatterns %s/\s\+$//e]])
+  vim.fn.winrestview(view)
+end
+
+vim.api.nvim_create_user_command("Clear", clear_trailing_whitespace, {})
+
 vim.cmd([[
-  command Clear :%s/\s\+$//e
   command File echo expand('%:p')
   command! Ncd :cd %:p:h
 ]])
+
+local code_filetypes = {
+  bash = true,
+  c = true,
+  cpp = true,
+  hcl = true,
+  lua = true,
+  proto = true,
+  python = true,
+  sh = true,
+  terraform = true,
+}
+
+vim.api.nvim_create_autocmd("BufWritePre", {
+  group = vim.api.nvim_create_augroup("TrimTrailingWhitespace", { clear = true }),
+  callback = function(ev)
+    if not code_filetypes[vim.bo[ev.buf].filetype] then
+      return
+    end
+    vim.api.nvim_buf_call(ev.buf, clear_trailing_whitespace)
+  end,
+})
 
 set.hidden = true -- allow hidden buffers
 set.cmdheight = 3 -- set command height to 3
@@ -62,7 +95,6 @@ set.backup = false
 set.writebackup = false
 set.rtp:append("~/.fzf")
 
-set.foldmethod = "indent"
 set.foldtext = "v:lua.require'lazyvim.util'.ui.foldtext()"
 
 vim.g.copilot_no_tab_map = true
